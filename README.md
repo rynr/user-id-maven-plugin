@@ -56,6 +56,7 @@ You can adapt some different values to your need:
     <usernameColumn>0</usernameColumn><!-- first column is 0 -->
     <uidColumn>2</uidColumn>
     <defaultUid>0</defaultUid>
+    <idCommand>id</idCommand>
   </configuration>
   <!-- (If you have an idea how I can omit the executions, please contact the author of this plugin) -->
   <executions>
@@ -67,6 +68,11 @@ You can adapt some different values to your need:
   </executions>
 </plugin>
 ```
+
+If the user cannot be found in `passwdPath` (or the file does not exist),
+the plugin asks `id -u <username>`. This also finds users that are managed
+in LDAP or NIS. Set `idCommand` to an empty value to switch this off. If
+neither knows the user, `defaultUid` is used.
 
 Links
 -----
